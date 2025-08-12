@@ -236,11 +236,10 @@ const flights =
 //   🔴 Delayed Arrival from HEL to FAO (12h05)
 //            Departure from FAO to LIS (12h30)
 
-for (const flight of flights.split('+')) {
-  
+const getCode = str => str.slice(0, 3).toUpperCase();
+
+for (const flight of flights.split('+')) {  
   const [message, source, destination, time] = flight.split(';');
-  const isDelayed = message.startsWith('_Delayed_');
-  const output = `${message.replaceAll('_', ' ')} from ${source.slice(0, 3).toUpperCase()} to ${destination.slice(0, 3).toUpperCase()} (${time.replace(':', 'h')})`;
-  const padOutput = isDelayed ? `🔴 ${output}` : `   ${output}`;
-  console.log(padOutput.padStart(44));
+  const output = `${message.startsWith('_Delayed_') ? `🔴` : ''}${message.replaceAll('_', ' ')} from ${getCode(source)} to ${getCode(destination)} (${time.replace(':', 'h')})`.padStart(44);
+  console.log(output);
 }
